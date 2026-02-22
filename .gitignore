@@ -1,0 +1,86 @@
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# ===============================
+# Virtual environments
+# ===============================
+venv/
+.env/
+.env.*
+.venv/
+ENV/
+
+# ===============================
+# Django
+# ===============================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Migrations cache
+**/migrations/*.pyc
+**/migrations/__pycache__/
+
+# ===============================
+# Environment & secrets
+# ===============================
+.env
+.env.dev
+.env.prod
+.env.local
+
+# ===============================
+# IDEs & Editors
+# ===============================
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ===============================
+# OS files
+# ===============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===============================
+# Test & coverage
+# ===============================
+htmlcov/
+.coverage
+.coverage.*
+pytest_cache/
+.nox/
+.tox/
+
+# ===============================
+# Logs
+# ===============================
+logs/
+*.log
+
+# ===============================
+# Celery / Redis (если появятся)
+# ===============================
+celerybeat-schedule
+celerybeat.pid
+
+# ===============================
+# Docker
+# ===============================
+*.pid
+*.sock

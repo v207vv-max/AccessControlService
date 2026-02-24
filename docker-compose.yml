@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    container_name: access_control_db
+    environment:
+      POSTGRES_DB: access_control
+      POSTGRES_USER: access_control
+      POSTGRES_PASSWORD: access_control
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: access_control_web
+    depends_on:
+      - db
+    environment:
+      DEBUG: "True"
+      SECRET_KEY: "change-me-in-production"
+      ALLOWED_HOSTS: "127.0.0.1,localhost"
+      TIME_ZONE: "UTC"
+      DB_ENGINE: "postgres"
+      POSTGRES_DB: "access_control"
+      POSTGRES_USER: "access_control"
+      POSTGRES_PASSWORD: "access_control"
+      POSTGRES_HOST: "db"
+      POSTGRES_PORT: "5432"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:
